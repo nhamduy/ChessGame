@@ -12,7 +12,8 @@ else()
 endif() 
 
 add_executable(ChessGame 
+    position.cpp
     main.cpp 
 )
 
-target_include_directories(ChessGame PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+target_include_directories(ChessGame PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)
