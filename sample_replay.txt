@@ -1,0 +1,39 @@
+TURN W
+PIECES 32
+R a1 0
+N b1 0
+B c1 0
+Q d1 0
+K e1 0
+B c4 1
+N g1 0
+R h1 0
+P a2 0
+P b2 0
+P c2 0
+P d2 0
+P e4 1
+P f2 0
+P g2 0
+P h2 0
+p a7 0
+p b7 0
+p c7 0
+p d7 0
+p e5 1
+p f7 0
+p g7 0
+p h7 0
+r a8 0
+n c6 1
+b c8 0
+q d8 0
+k e8 0
+b f8 0
+n g8 0
+r h8 0
+MOVES 4
+W P e2 e4 0 .
+B P e7 e5 0 .
+W B f1 c4 0 .
+B N b8 c6 0 .
