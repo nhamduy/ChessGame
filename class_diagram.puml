@@ -1,0 +1,326 @@
+@startuml BoardGameEngine_Topic35_UML
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam linetype ortho
+
+package "boardgame" {
+
+    enum PieceColor {
+        White
+        Black
+    }
+
+    enum PieceType {
+        King
+        Queen
+        Rook
+        Bishop
+        Knight
+        Pawn
+    }
+
+    class Offset <<struct>> {
+        + dRow : int = 0
+        + dCol : int = 0
+        + operator==(other : const Offset&) const noexcept : bool
+        + operator!=(other : const Offset&) const noexcept : bool
+    }
+
+    class Position {
+        - row_ : int = 0
+        - col_ : int = 0
+        + {static} BOARD_SIZE : constexpr int = 8
+        + {static} isValid(row : int, col : int) noexcept : bool
+        + Position(row : int, col : int)
+        + Position(algebraic : std::string_view)
+        + getRow() const noexcept : int
+        + getCol() const noexcept : int
+        + setRow(row : int) : void
+        + setCol(col : int) : void
+        + toAlgebraic() const : std::string
+        + operator+(delta : const Offset&) const : Position
+        + operator-(delta : const Offset&) const : Position
+        + operator-(other : const Position&) const noexcept : Offset
+        + operator==(other : const Position&) const noexcept : bool
+        + operator!=(other : const Position&) const noexcept : bool
+        + operator<(other : const Position&) const noexcept : bool
+        + {friend} operator<<(os : std::ostream&, pos : const Position&) : std::ostream&
+    }
+
+    class Move {
+        - from_ : Position
+        - to_ : Position
+        - movedPieceType_ : PieceType
+        - playerColor_ : PieceColor
+        - isCapture_ : bool = false
+        - capturedSymbol_ : char = '.'
+        + Move(from : const Position&, to : const Position&, movedPieceType : PieceType, playerColor : PieceColor, isCapture : bool, capturedSymbol : char) noexcept
+        + getFrom() const noexcept : const Position&
+        + getTo() const noexcept : const Position&
+        + getMovedPieceType() const noexcept : PieceType
+        + getPlayerColor() const noexcept : PieceColor
+        + isCapture() const noexcept : bool
+        + getCapturedSymbol() const noexcept : char
+        + toString() const : std::string
+        + operator==(other : const Move&) const noexcept : bool
+        + operator!=(other : const Move&) const noexcept : bool
+        + {friend} operator<<(os : std::ostream&, move : const Move&) : std::ostream&
+    }
+
+    abstract class GamePiece {
+        - color_ : PieceColor
+        - position_ : Position
+        - hasMoved_ : bool = false
+        # GamePiece(other : const GamePiece&)
+        # operator=(other : const GamePiece&) : GamePiece&
+        # GamePiece(other : GamePiece&&) noexcept
+        # operator=(other : GamePiece&&) noexcept : GamePiece&
+        # canMoveToOrCapture(target : const Position&, board : const Board&) const noexcept : bool
+        + GamePiece(color : PieceColor, position : const Position&) noexcept
+        + {virtual} ~GamePiece()
+        + getColor() const noexcept : PieceColor
+        + getPosition() const noexcept : const Position&
+        + hasMoved() const noexcept : bool
+        + updatePositionAfterMove(newPos : const Position&) noexcept : void
+        + {abstract} getType() const noexcept : PieceType
+        + {abstract} getName() const : std::string
+        + {abstract} getSymbol() const noexcept : char
+        + {abstract} getPointValue() const noexcept : int
+        + {abstract} isValidMove(target : const Position&, board : const Board&) const : bool
+        + {abstract} clone() const : std::unique_ptr<GamePiece>
+    }
+
+    class King <<final>> {
+        + King(color : PieceColor, position : const Position&) noexcept
+        + ~King() override
+        + getType() const noexcept override : PieceType
+        + getName() const override : std::string
+        + getSymbol() const noexcept override : char
+        + getPointValue() const noexcept override : int
+        + isValidMove(target : const Position&, board : const Board&) const override : bool
+        + clone() const override : std::unique_ptr<GamePiece>
+    }
+
+    class Queen <<final>> {
+        + Queen(color : PieceColor, position : const Position&) noexcept
+        + ~Queen() override
+        + getType() const noexcept override : PieceType
+        + getName() const override : std::string
+        + getSymbol() const noexcept override : char
+        + getPointValue() const noexcept override : int
+        + isValidMove(target : const Position&, board : const Board&) const override : bool
+        + clone() const override : std::unique_ptr<GamePiece>
+    }
+
+    class Rook <<final>> {
+        + Rook(color : PieceColor, position : const Position&) noexcept
+        + ~Rook() override
+        + getType() const noexcept override : PieceType
+        + getName() const override : std::string
+        + getSymbol() const noexcept override : char
+        + getPointValue() const noexcept override : int
+        + isValidMove(target : const Position&, board : const Board&) const override : bool
+        + clone() const override : std::unique_ptr<GamePiece>
+    }
+
+    class Bishop <<final>> {
+        + Bishop(color : PieceColor, position : const Position&) noexcept
+        + ~Bishop() override
+        + getType() const noexcept override : PieceType
+        + getName() const override : std::string
+        + getSymbol() const noexcept override : char
+        + getPointValue() const noexcept override : int
+        + isValidMove(target : const Position&, board : const Board&) const override : bool
+        + clone() const override : std::unique_ptr<GamePiece>
+    }
+
+    class Knight <<final>> {
+        + Knight(color : PieceColor, position : const Position&) noexcept
+        + ~Knight() override
+        + getType() const noexcept override : PieceType
+        + getName() const override : std::string
+        + getSymbol() const noexcept override : char
+        + getPointValue() const noexcept override : int
+        + isValidMove(target : const Position&, board : const Board&) const override : bool
+        + clone() const override : std::unique_ptr<GamePiece>
+    }
+
+    class Pawn <<final>> {
+        + Pawn(color : PieceColor, position : const Position&)
+        + ~Pawn() override
+        + getType() const noexcept override : PieceType
+        + getName() const override : std::string
+        + getSymbol() const noexcept override : char
+        + getPointValue() const noexcept override : int
+        + isValidMove(target : const Position&, board : const Board&) const override : bool
+        + clone() const override : std::unique_ptr<GamePiece>
+    }
+
+    class PieceFactory {
+        + PieceFactory() = delete
+        + {static} createPiece(type : PieceType, color : PieceColor, position : const Position&) : std::unique_ptr<GamePiece>
+        + {static} createFromSymbol(symbol : char, position : const Position&) : std::unique_ptr<GamePiece>
+    }
+
+    interface IRuleStrategy {
+        + {virtual} ~IRuleStrategy()
+        + {abstract} getStrategyName() const : std::string
+        + {abstract} validatePostMove(boardAfterMove : const Board&, move : const Move&) const : void
+        + {abstract} clone() const : std::unique_ptr<IRuleStrategy>
+    }
+
+    class StandardRuleStrategy <<final>> {
+        + getStrategyName() const override : std::string
+        + validatePostMove(boardAfterMove : const Board&, move : const Move&) const override : void
+        + clone() const override : std::unique_ptr<IRuleStrategy>
+    }
+
+    class CasualPracticeRuleStrategy <<final>> {
+        + getStrategyName() const override : std::string
+        + validatePostMove(boardAfterMove : const Board&, move : const Move&) const override : void
+        + clone() const override : std::unique_ptr<IRuleStrategy>
+    }
+
+    class Player {
+        - name_ : std::string
+        - color_ : PieceColor
+        + Player(name : std::string, color : PieceColor)
+        + getName() const noexcept : const std::string&
+        + getColor() const noexcept : PieceColor
+        + setName(name : std::string) : void
+        + {friend} operator<<(os : std::ostream&, player : const Player&) : std::ostream&
+    }
+
+    class Board {
+        - pieces_ : std::vector<std::unique_ptr<GamePiece>>
+        - findPieceMutable(pos : const Position&) noexcept : GamePiece*
+        + Board()
+        + ~Board()
+        + Board(other : const Board&) = delete
+        + operator=(other : const Board&) : Board& = delete
+        + Board(other : Board&&) noexcept
+        + operator=(other : Board&&) noexcept : Board&
+        + swap(other : Board&) noexcept : void
+        + clone() const : Board
+        + placePiece(piece : std::unique_ptr<GamePiece>) : void
+        + getPieceAt(pos : const Position&) const noexcept : const GamePiece*
+        + findKing(color : PieceColor) const noexcept : const GamePiece*
+        + isSquareAttacked(target : const Position&, attackerColor : PieceColor) const noexcept : bool
+        + isInCheck(kingColor : PieceColor) const : bool
+        + isPathClear(from : const Position&, to : const Position&) const noexcept : bool
+        + movePiece(from : const Position&, to : const Position&) : void
+        + getPieceCount() const noexcept : std::size_t
+        + calculateMaterialScore(color : PieceColor) const noexcept : int
+        + display(os : std::ostream&) const : void
+    }
+
+    class MoveRollbackGuard {
+        - targetBoard_ : Board&
+        - backupSnapshot_ : Board
+        - committed_ : bool = false
+        + MoveRollbackGuard(board : Board&)
+        + ~MoveRollbackGuard() noexcept
+        + MoveRollbackGuard(other : const MoveRollbackGuard&) = delete
+        + operator=(other : const MoveRollbackGuard&) : MoveRollbackGuard& = delete
+        + MoveRollbackGuard(other : MoveRollbackGuard&&) = delete
+        + operator=(other : MoveRollbackGuard&&) : MoveRollbackGuard& = delete
+        + commit() noexcept : void
+    }
+
+    class Game {
+        - board_ : Board
+        - whitePlayer_ : Player
+        - blackPlayer_ : Player
+        - currentTurn_ : PieceColor = PieceColor::White
+        - isGameOver_ : bool = false
+        - moveHistory_ : std::vector<Move>
+        - ruleStrategy_ : std::unique_ptr<IRuleStrategy>
+        + Game()
+        + Game(initialBoard : Board, startingTurn : PieceColor, strategy : std::unique_ptr<IRuleStrategy>)
+        + getBoard() const noexcept : const Board&
+        + getWhitePlayer() const noexcept : const Player&
+        + getBlackPlayer() const noexcept : const Player&
+        + getCurrentPlayer() const noexcept : const Player&
+        + getCurrentTurn() const noexcept : PieceColor
+        + isGameOver() const noexcept : bool
+        + endGame() noexcept : void
+        + getMoveHistory() const noexcept : const std::vector<Move>&
+        + setRuleStrategy(strategy : std::unique_ptr<IRuleStrategy>) : void
+        + getRuleStrategy() const noexcept : const IRuleStrategy&
+        + setupStandardBoard() : void
+        + placeInitialPiece(piece : std::unique_ptr<GamePiece>) : void
+        + recordLoadedMove(move : const Move&) : void
+        + setCurrentTurn(turn : PieceColor) noexcept : void
+        + executeMoveWithRollback(from : const Position&, to : const Position&) : Move
+        + countCaptureMoves() const noexcept : std::size_t
+        + countCaptureMovesByColor(color : PieceColor) const noexcept : std::size_t
+        + getMoveCountByPieceType() const : std::map<PieceType, std::size_t>
+        + findKingOnBoard(color : PieceColor) const noexcept : const GamePiece*
+        + replayMoveHistory(os : std::ostream&) const : void
+        + simulateReplayOnBoard(initialBoard : const Board&, os : std::ostream&) const : void
+    }
+
+    class ReplayStorage {
+        + ReplayStorage() = delete
+        + {static} saveGame(game : const Game&, filePath : const std::string&) : void
+        + {static} loadGame(filePath : const std::string&) : Game
+    }
+
+    class GameException {
+        + GameException(message : const std::string&)
+        + ~GameException() override
+    }
+
+    class InvalidMoveException <<final>> {
+        + InvalidMoveException(message : const std::string&)
+    }
+
+    class GameOverException <<final>> {
+        + GameOverException(message : const std::string&)
+    }
+
+    class KingInCheckException <<final>> {
+        + KingInCheckException(message : const std::string&)
+    }
+
+    class FileIOException <<final>> {
+        + FileIOException(message : const std::string&)
+    }
+
+    GamePiece <|-- King
+    GamePiece <|-- Queen
+    GamePiece <|-- Rook
+    GamePiece <|-- Bishop
+    GamePiece <|-- Knight
+    GamePiece <|-- Pawn
+
+    IRuleStrategy <|-- StandardRuleStrategy
+    IRuleStrategy <|-- CasualPracticeRuleStrategy
+
+    std::runtime_error <|-- GameException
+    GameException <|-- InvalidMoveException
+    GameException <|-- GameOverException
+    GameException <|-- KingInCheckException
+    GameException <|-- FileIOException
+
+    Board "1" *-- "0..32" GamePiece : pieces_ (std::unique_ptr) >
+    Game "1" *-- "1" Board : board_ >
+    Game "1" *-- "2" Player : whitePlayer_, blackPlayer_ >
+    Game "1" *-- "0..*" Move : moveHistory_ >
+    GamePiece "1" *-- "1" Position : position_ >
+    Move "1" *-- "2" Position : from_, to_ >
+    MoveRollbackGuard "1" *-- "1" Board : backupSnapshot_ >
+
+    Game "1" o-- "1" IRuleStrategy : ruleStrategy_ (pluggable) >
+    MoveRollbackGuard "1" o-- "1" Board : targetBoard_ (ref) >
+
+    Position ..> Offset : uses >
+    PieceFactory ..> GamePiece : <<creates>>
+    Game ..> PieceFactory : uses >
+    Game ..> MoveRollbackGuard : uses (RAII) >
+    ReplayStorage ..> Game : saves / loads >
+    ReplayStorage ..> PieceFactory : uses >
+}
+
+@enduml
