@@ -9,10 +9,24 @@ if (MSVC)
     add_compile_options(/W4) 
 else() 
     add_compile_options(-Wall -Wextra -Wpedantic) 
-endif() 
+endif()     
 
 add_executable(ChessGame 
-    position.cpp
+    Position.cpp 
+    GamePiece.cpp 
+    King.cpp 
+    Queen.cpp 
+    Rook.cpp 
+    Bishop.cpp 
+    Knight.cpp 
+    Pawn.cpp 
+    Player.cpp 
+    PieceFactory.cpp 
+    RuleStrategy.cpp 
+    Board.cpp 
+    Move.cpp 
+    Game.cpp 
+    ReplayStorage.cpp 
     main.cpp 
 )
 
