@@ -42,9 +42,15 @@ public:
     GamePiece(PieceColor color, const Position& position) noexcept;
     virtual ~GamePiece() = default;
 
-    PieceColor getColor() const noexcept { return color_; }
-    const Position& getPosition() const noexcept { return position_; }
-    bool hasMoved() const noexcept { return hasMoved_; }
+    PieceColor getColor() const noexcept { 
+        return color_; 
+    }
+    const Position& getPosition() const noexcept { 
+        return position_; 
+    }
+    bool hasMoved() const noexcept { 
+        return hasMoved_; 
+    }
 
     void updatePositionAfterMove(const Position& newPos) noexcept;
 

@@ -35,8 +35,12 @@ public:
     Position(int row, int col);
     explicit Position(std::string_view algebraic);
 
-    int getRow() const noexcept { return row_; }
-    int getCol() const noexcept { return col_; }
+    int getRow() const noexcept { 
+        return row_; 
+    }
+    int getCol() const noexcept { 
+        return col_; 
+    }
 
     void setRow(int row);
     void setCol(int col);

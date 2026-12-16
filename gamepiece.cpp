@@ -2,7 +2,7 @@
 #include "Board.h"
 
 namespace boardgame {
-
+//HAM KHOI TAO CO NHIEM VU THIET LAP TRANG THAI BAN DAU
 GamePiece::GamePiece(PieceColor color, const Position& position) noexcept
     : color_{color}, position_{position}, hasMoved_{false} {}
 
